@@ -1,57 +1,289 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+  <meta name="theme-color" content="#f5f5ef">
+  <title>Work Radar · Wyrd Workspace</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <div class="app-shell">
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Wyrd Workspace home">
+        <span class="brand-mark">w.</span>
+        <span class="brand-name">wyrd<span>workspace</span></span>
+      </a>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+      <div class="workspace-switcher">
+        <span class="workspace-icon">W</span>
+        <span class="workspace-copy">
+          <strong>Wyrd Media Labs</strong>
+          <small>Production workspace</small>
+        </span>
+        <span class="switcher-arrow">⌄</span>
+      </div>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="nav-heading">WORKSPACE</p>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+        <a class="nav-link active" href="#" aria-current="page">
+          <span class="nav-icon">◫</span>
+          <span>Work radar</span>
+          <span class="nav-count">50</span>
+        </a>
+
+        <a class="nav-link" href="#">
+          <span class="nav-icon">◷</span>
+          <span>Shoots</span>
+        </a>
+
+        <a class="nav-link" href="#">
+          <span class="nav-icon">▤</span>
+          <span>Post-production</span>
+        </a>
+
+        <a class="nav-link" href="#">
+          <span class="nav-icon">↗</span>
+          <span>Deliveries</span>
+        </a>
+
+        <p class="nav-heading clients-heading">CLIENTS</p>
+        <div id="client-links" class="client-nav"></div>
+
+        <p class="nav-heading internal-heading">INTERNAL</p>
+
+        <a class="nav-link" href="#">
+          <span class="nav-icon">▦</span>
+          <span>Admin</span>
+        </a>
+
+        <a class="nav-link" href="#">
+          <span class="nav-icon">◎</span>
+          <span>Hiring</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">RM</div>
+        <div class="profile-copy">
+          <strong>Riya Menon</strong>
+          <small>Producer</small>
+        </div>
+        <span class="profile-menu">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>Production</span>
+          <span class="breadcrumb-separator">/</span>
+          <strong>Work radar</strong>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="date-label" id="today-label">20 NOV 2026</span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+            title="Switch colour theme"
+          >◐</button>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> PRODUCTION OVERVIEW</p>
+          <h1>Work radar<span class="heading-period">.</span></h1>
+          <p class="page-description" id="subtitle">
+            Your team's work, without the noise.
+          </p>
+        </div>
+
+        <div class="intro-note">
+          <span class="note-icon">✳</span>
+          <span>One clear view.<br><strong>Better next moves.</strong></span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Work summary">
+
+        <article class="metric-card metric-overdue">
+          <div class="metric-top">
+            <span class="metric-label">OVERDUE WORK</span>
+            <span class="metric-symbol">↗</span>
+          </div>
+          <div class="metric-value" id="overdue-count">—</div>
+          <p class="metric-foot">Past due · Still unfinished</p>
+        </article>
+
+        <article class="metric-card metric-blocked">
+          <div class="metric-top">
+            <span class="metric-label">BLOCKED</span>
+            <span class="metric-symbol">⊘</span>
+          </div>
+          <div class="metric-value" id="blocked-count">—</div>
+          <p class="metric-foot">Needs a clear next step</p>
+        </article>
+
+        <article class="metric-card metric-urgent">
+          <div class="metric-top">
+            <span class="metric-label">URGENT PRIORITY</span>
+            <span class="metric-symbol">⚡</span>
+          </div>
+          <div class="metric-value" id="urgent-count">—</div>
+          <p class="metric-foot">Highest-priority work items</p>
+        </article>
+
+        <article class="metric-card metric-total">
+          <div class="metric-top">
+            <span class="metric-label">TOTAL WORK</span>
+            <span class="metric-symbol">◫</span>
+          </div>
+          <div class="metric-value" id="total-count">—</div>
+          <p class="metric-foot" id="client-count">Across all clients</p>
+        </article>
+
+      </section>
+
+      <section class="attention-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE NEXT MOVES</p>
+            <h2>Needs your attention<span class="heading-period">.</span></h2>
+          </div>
+          <span class="section-caption" id="attention-caption">
+            Highest-risk items first
+          </span>
+        </div>
+
+        <div class="attention-list" id="attention-list">
+          <p class="loading-message">Reading your work...</p>
+        </div>
+      </section>
+
+      <section class="work-section">
+
+        <div class="section-heading work-heading">
+          <div>
+            <p class="eyebrow">THE FULL PICTURE</p>
+            <h2>All work</h2>
+          </div>
+          <span class="work-total" id="work-total">50 ITEMS</span>
+        </div>
+
+        <div class="toolbar">
+
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search jobs, clients, owners..."
+              autocomplete="off"
+            >
+            <span class="search-shortcut">SEARCH</span>
+          </label>
+
+          <div class="filter-controls">
+
+            <label class="filter-label">
+              <span class="visually-hidden">Filter by status</span>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="todo">To do</option>
+                <option value="in_progress">In progress</option>
+                <option value="client_review">Client review</option>
+                <option value="blocked">Blocked</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+
+            <label class="filter-label">
+              <span class="visually-hidden">Filter by client</span>
+              <select id="client-filter">
+                <option value="all">All clients</option>
+              </select>
+            </label>
+
+            <label class="filter-label">
+              <span class="visually-hidden">Filter by priority</span>
+              <select id="priority-filter">
+                <option value="all">All priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+
+            <button class="reset-button" id="reset-filters" type="button">
+              Reset ↺
+            </button>
+
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="results-count">Loading work items...</span>
+
+          <label class="sort-control">
+            Sort by
+            <select id="sort-filter">
+              <option value="risk">Risk first</option>
+              <option value="due">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="client">Client name</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="work-table">
+            <thead>
+              <tr>
+                <th>WORK ITEM</th>
+                <th>CLIENT</th>
+                <th>STATUS</th>
+                <th>PRIORITY</th>
+                <th>OWNERS</th>
+                <th>DUE DATE</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon">⌕</span>
+            <h3>No matching work</h3>
+            <p>Try changing your search or clearing the filters.</p>
+            <button class="reset-button" id="empty-reset" type="button">
+              Clear all filters ↺
+            </button>
+          </div>
+        </div>
+
+        <footer class="table-footer">
+          <span>WYRD MEDIA LABS <span class="footer-divider">/</span> PRODUCTION</span>
+          <span>LESS NOISE. MORE MOMENTUM.</span>
+        </footer>
+
+      </section>
+
+    </main>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>

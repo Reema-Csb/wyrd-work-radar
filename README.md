@@ -1,58 +1,107 @@
-# Frontend assignment: "What do I do first?"
+# Wyrd — Work Radar
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesigned production workspace for teams managing multiple client jobs. Work Radar helps a team understand what needs attention, what is waiting, and where to act next.
 
-![The starting screen](docs/starting-screen.png)
+## Live Demo
 
-All names, clients and brands in this repo are made up.
+_Add your deployed URL here after deployment._
 
-## Your task
+## Overview
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+The original All Work screen presented jobs in a conventional table. This redesign makes the screen an action-oriented workspace, prioritising risk, ownership and client context.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+The interface is built with HTML, CSS and vanilla JavaScript and uses the supplied JSON data.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## The three questions this screen answers
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+1. **What needs attention first?** Overdue, urgent and blocked work is surfaced near the top.
+2. **What is waiting, and on whom?** Client-review and blocked work are easier to identify.
+3. **Where is the workload concentrated?** Summary metrics, client context and job ownership help reveal workload and responsibility.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## Design decisions
 
-**AI tools are allowed.** Add a short note on how you used them.
+### What I removed
 
-## Run it
+- The original dense, unprioritised presentation as the primary way to understand the workload.
+- Repetitive visual emphasis that made every job appear equally important.
 
-No install needed. From this folder:
+### What I grouped
+
+- Key workload metrics into a compact summary area.
+- High-attention work into a dedicated attention section.
+- Search, status, client and priority controls into a single filtering area.
+
+### What I moved
+
+- Important workload signals above the job list, so users can understand the state of work before scanning individual rows.
+- Filtering and search controls closer to the work they affect.
+- Theme switching into an accessible, persistent control.
+
+### Why
+
+A person opening the workspace at 10am should not have to inspect 50 rows to understand what is late, blocked or urgent. The redesigned hierarchy puts the most actionable information first while preserving access to the full job list.
+
+## Functionality
+
+- Real data loaded from the supplied JSON files.
+- Search across job and client information.
+- Filters for status, client and priority.
+- Sorting options.
+- Reset filters.
+- Light and dark themes.
+- Empty-results state.
+- Responsive layout for smaller screens.
+
+## Data and testing
+
+The original dataset contains 50 work items. The supplied `today` field is used as the reference date for due-date calculations.
+
+Testing included:
+- Original dataset and summary counts.
+- Searching for a known job.
+- Status filtering.
+- Theme switching.
+- Resetting filters.
+- Empty search results.
+- Mobile viewport.
+- A temporary 5× workload test using 250 generated records. The test file was removed afterward; the original dataset remains unchanged.
+
+## Technology
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- JSON
+- Git and GitHub
+
+## Run locally
+
+No package installation is required.
+
+1. Clone this repository.
+2. Open a terminal in the project folder.
+3. Run:
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+py -m http.server 8000
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+4. Visit `http://localhost:8000`.
 
-## The data
+## AI assistance
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+AI assistance was used during development for implementation guidance, debugging and documentation. Design decisions, integration, testing and final verification were reviewed as part of the project.
 
-You may add fields if your design needs them; say which and why.
+## Project structure
 
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+```text
+wyrd-work-radar/
+├── data/
+│   ├── people-and-clients.json
+│   └── work-items.json
+├── docs/
+├── app.js
+├── index.html
+├── styles.css
+└── README.md
+```
