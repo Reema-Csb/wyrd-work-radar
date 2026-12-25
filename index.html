@@ -17,7 +17,7 @@
 <body>
   <div class="app-shell">
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="mobile-sidebar">
       <a class="brand" href="#" aria-label="Wyrd Workspace home">
         <span class="brand-mark">w.</span>
         <span class="brand-name">wyrd<span>workspace</span></span>
@@ -81,10 +81,23 @@
         <span class="profile-menu">···</span>
       </div>
     </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
     <main class="main-content">
 
       <header class="topbar">
+  <button
+    class="mobile-menu-button"
+    id="mobile-menu-button"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-controls="mobile-sidebar"
+    aria-expanded="false"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
         <div class="breadcrumb">
           <span>Production</span>
           <span class="breadcrumb-separator">/</span>
@@ -285,6 +298,60 @@
     </main>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script>
+  const menuButton = document.getElementById("mobile-menu-button");
+  const sidebar = document.getElementById("mobile-sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+
+  function closeMobileMenu() {
+    sidebar.classList.remove("is-open");
+    overlay.classList.remove("is-visible");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    document.body.style.overflow = "";
+  }
+
+  function openMobileMenu() {
+    sidebar.classList.add("is-open");
+    overlay.classList.add("is-visible");
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Close navigation menu");
+    document.body.style.overflow = "hidden";
+  }
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = sidebar.classList.contains("is-open");
+    isOpen ? closeMobileMenu() : openMobileMenu();
+  });
+
+  overlay.addEventListener("click", closeMobileMenu);
+
+  sidebar.querySelectorAll("a, button").forEach(item => {
+  item.addEventListener("click", closeMobileMenu);
+});
+
+
+// Close sidebar when a client option is clicked
+const clientNavigation = sidebar.querySelector(".client-nav");
+
+if (clientNavigation) {
+  clientNavigation.addEventListener(
+    "click",
+    closeMobileMenu,
+    true
+  );
+}
+
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMobileMenu();
+  });
+</script>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
