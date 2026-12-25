@@ -2,9 +2,11 @@
 
 A redesigned production workspace for teams managing multiple client jobs. Work Radar helps a team understand what needs attention, what is waiting, and where to act next.
 
-## Live Demo
+## Live Demo & GitHub Repository
 
-_Add your deployed URL here after deployment._
+**Live Demo:** https://reema-csb.github.io/wyrd-work-radar/
+
+**GitHub Repository:** https://github.com/Reema-Csb/wyrd-work-radar
 
 ## Overview
 
