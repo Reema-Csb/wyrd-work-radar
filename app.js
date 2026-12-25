@@ -434,4 +434,53 @@ async function main() {
   }
 }
 
+// Mobile sidebar navigation
+function setupMobileNavigation() {
+  const menuButton = document.getElementById("mobile-menu-button");
+  const sidebar = document.getElementById("mobile-sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+
+  if (!menuButton || !sidebar || !overlay) {
+    console.error("Mobile navigation elements not found.");
+    return;
+  }
+
+  function closeMobileMenu() {
+    sidebar.classList.remove("is-open");
+    overlay.classList.remove("is-visible");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    document.body.style.overflow = "";
+  }
+
+  function toggleMobileMenu() {
+    const isOpen = sidebar.classList.toggle("is-open");
+    overlay.classList.toggle("is-visible", isOpen);
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
+  menuButton.addEventListener("click", toggleMobileMenu);
+  overlay.addEventListener("click", closeMobileMenu);
+
+  sidebar.addEventListener("click", (event) => {
+    if (event.target.closest("a, button")) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMobileMenu();
+  });
+}
+
+
 main();
